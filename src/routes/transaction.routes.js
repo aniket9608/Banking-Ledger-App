@@ -10,6 +10,9 @@ const transactionRoutes=Router()
 
 transactionRoutes.post("/",authMiddleware.authMiddleware,transactionController.createTransaction)
 
+//psot: /api/transactions/system/initial-funds
+//create initial funds 
 
+transactionRoutes.post("/system/initial-funds",authMiddleware.authSystemUserMiddleware,transactionController.createInitialFundsTransaction)
 
 module.exports=transactionRoutes
